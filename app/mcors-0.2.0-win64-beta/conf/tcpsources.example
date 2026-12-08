@@ -1,0 +1,39 @@
+# TCP / NTRIP station list for the tcp2ntrip bridge
+# ---------------------------------------------------------------
+# Copy this file to conf\tcpsources and fill in your stations.
+# WITHOUT this file the engine runs exactly as before (NTRIP only).
+#
+# Format:
+#   name,remoteHost,remotePort,localPort,mode[,user,passwd,mountpoint]
+#
+#   name        station name; must be the same as in conf\ntripsources
+#   remoteHost  mode=C : station host/IP
+#               mode=S : use '*'
+#               mode=N : NTRIP caster host
+#   remotePort  mode=C : station TCP port
+#               mode=S : TCP port the bridge listens on for the station
+#               mode=N : caster port
+#   localPort   local port the engine connects to (NTRIP side)
+#   mode        C = bridge主动连接 TCP 站点 (raw RTCM stream, no NTRIP)
+#               S = TCP 站点主动连接桥接器
+#               N = upstream is an existing NTRIP caster (NTRIP input kept)
+#   user/passwd/mountpoint  only for mode=N
+#
+# Lines starting with '#' and blank lines are ignored; '#' after a value
+# starts a comment. Do not put commas inside a field.
+#
+# ---------------------------------------------------------------
+# Example 1: station publishes raw RTCM on TCP 192.168.1.50:9000.
+#   Bridge listens on 127.0.0.1:2101; engine uses 127.0.0.1:2101.
+# STA1,192.168.1.50,9000,2101,C
+#
+# Example 2: station pushes raw RTCM to the bridge on TCP port 9001.
+# STA2,*,9001,2102,S
+#
+# Example 3: keep an existing NTRIP station but route it through the bridge.
+# CASA,ntrip.example.com,2101,2103,N,user,pass,MOUNT1
+#
+# The matching lines in conf\ntripsources (only for stations in this file):
+# STA1,127.0.0.1,2101,any,any,STA1,lat,lon,height,M#
+# STA2,127.0.0.1,2102,any,any,STA2,lat,lon,height,M#
+# CASA,127.0.0.1,2103,any,any,CASA,lat,lon,height,M#
